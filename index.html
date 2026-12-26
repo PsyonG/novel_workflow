@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>読者サポート｜小説同人誌ワークフロー InDesignでつくる入稿データ</title>
-  <meta name="description" content="『小説同人誌ワークフロー InDesignでつくる入稿データ』の読者サポート。配布Kitと全25章に対応した実例集をダウンロードできます。">
+  <meta name="description" content="『小説同人誌ワークフロー InDesignでつくる入稿データ』の読者サポート。配布Kitと全25章に対応した実例集をダウンロードできます。正誤表と改版履歴も掲載しています。">
   <link rel="canonical" href="https://psyong.github.io/novel_workflow/">
   <style>
     :root { --ink:#162f40; --teal:#00695f; --rule:#c5d1cd; --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif }
@@ -24,22 +24,29 @@
     h1 small { display:block; font-size:.54em; margin-top:8px }
     .book { width:26%; color:var(--teal) }
     .files { display:grid; grid-template-columns:1fr 1fr; gap:24px }
-    section { background:white; padding:clamp(21px,3vw,34px); border:1px solid var(--rule); border-top:4px solid var(--accent); display:flex; flex-direction:column; --accent:var(--teal) }
-    section+section { --accent:var(--ink) }
+    .files section { background:white; padding:clamp(21px,3vw,34px); border:1px solid var(--rule); border-top:4px solid var(--accent); display:flex; flex-direction:column; --accent:var(--teal) }
+    .files section+section { --accent:var(--ink) }
     h2 { font:700 1.8rem/1.4 var(--serif); color:var(--accent) }
-    section p { margin:14px 0 24px; flex:1 }
+    .files section p { margin:14px 0 24px; flex:1 }
     .download { display:flex; align-items:center; justify-content:center; gap:12px; background:var(--accent); color:white; text-decoration:none; padding:13px 6px; font-weight:bold; border-radius:4px }
     .download:hover { filter:brightness(1.22) }
     code { text-align:center; font-size:.86rem; color:#465e68; margin-top:8px }
     aside { margin:30px 0 44px; padding-left:18px; border-left:3px solid var(--rule); font-size:.95rem }
     footer { border-top:1px solid var(--rule); color:#465e68 }
+    .notice { border-top:1px solid var(--rule); padding:24px 0; display:grid; grid-template-columns:10rem 1fr; gap:12px }
+    .notice h2 { font-size:1.32rem; color:var(--ink) }
+    .history { margin:0; padding:0; list-style:none }
+    .history li { display:flex; flex-wrap:wrap; gap:4px 20px }
+    .history li+li { border-top:1px solid var(--rule); padding-top:12px; margin-top:12px }
+    .history time { color:var(--teal); font-variant-numeric:tabular-nums }
     @media(max-width:720px) {
+      .notice { grid-template-columns:1fr; gap:8px }
       .files { grid-template-columns:1fr; gap:20px }
       .book { display:none }
       h1 { font-size:clamp(1.45rem,6.65vw,2.5rem) }
       h1 small { font-size:max(.94rem,.55em) }
       header strong { font-size:1.1rem }
-      section p { margin:10px 0 18px }
+      .files section p { margin:10px 0 18px }
     }
   </style>
 </head>
@@ -88,6 +95,20 @@
       <strong>ダウンロードしたら</strong>
       <p>ZIPファイルを展開し、各フォルダーの README.md を開いてください。実例集では、第13～15章の自動組版の手順をひとつにまとめています。</p>
     </aside>
+    <section class="notice" id="errata" aria-labelledby="errata-title">
+      <h2 id="errata-title">正誤表</h2>
+      <p>現在、正誤表は発行されていません</p>
+    </section>
+    <section class="notice" id="history" aria-labelledby="history-title">
+      <h2 id="history-title">改版履歴</h2>
+      <ul class="history">
+        <!-- 新しい版・刷の記録は先頭に追加 -->
+        <li>
+          <time datetime="2026-12-31">2026年12月31日</time>
+          <span>初版第1刷</span>
+        </li>
+      </ul>
+    </section>
   </main>
   <footer><span>西園寺真之 著</span><span>© March Rabbit’s</span></footer>
 </body>
