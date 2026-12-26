@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>読者サポート｜小説同人誌ワークフロー InDesignでつくる入稿データ</title>
-  <meta name="description" content="『小説同人誌ワークフロー InDesignでつくる入稿データ』の読者サポート。配布Kitと全25章に対応した実例集をダウンロードできます。正誤表と改版履歴も掲載しています。">
+  <meta name="description" content="『小説同人誌ワークフロー InDesignでつくる入稿データ』の読者サポート。配布Kit、全25章に対応した実例集、InDesignテンプレートをダウンロードできます。正誤表と改版履歴も掲載しています。">
   <link rel="canonical" href="https://psyong.github.io/novel_workflow/">
   <style>
     :root { --ink:#162f40; --teal:#00695f; --rule:#c5d1cd; --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif }
@@ -33,13 +33,25 @@
     code { text-align:center; font-size:.86rem; color:#465e68; margin-top:8px }
     aside { margin:30px 0 44px; padding-left:18px; border-left:3px solid var(--rule); font-size:.95rem }
     footer { border-top:1px solid var(--rule); color:#465e68 }
-    .notice { border-top:1px solid var(--rule); padding:24px 0; display:grid; grid-template-columns:10rem 1fr; gap:12px }
+    .notice { border-top:1px solid var(--rule); padding:24px 0; display:grid; grid-template-columns:13rem minmax(0,1fr); gap:12px }
     .notice h2 { font-size:1.32rem; color:var(--ink) }
     .history { margin:0; padding:0; list-style:none }
     .history li { display:flex; flex-wrap:wrap; gap:4px 20px }
     .history li+li { border-top:1px solid var(--rule); padding-top:12px; margin-top:12px }
     .history time { color:var(--teal); font-variant-numeric:tabular-nums }
+    .meta { color:#465e68; text-align:center; margin-bottom:10px; font-size:.92rem }
+    .templates { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px 28px; align-items:center; margin-top:24px; background:#e7f1ec; padding:clamp(20px,3vw,32px); --accent:var(--teal) }
+    .templates h2 { font-size:1.42rem; margin-bottom:10px }
+    .templates p+p { margin-top:8px; font-size:.92rem }
+    .templates a { display:block; text-align:center; font-weight:bold; padding:10px; border:1px solid var(--teal); border-radius:4px; background:white }
+    .templates a:hover { background:var(--teal); color:white }
+    .templates code { display:block; overflow-wrap:anywhere }
+    .history dl { width:100%; overflow-wrap:anywhere; display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:0 }
+    .history dd { margin:0 }
     @media(max-width:720px) {
+      .templates { grid-template-columns:minmax(0,1fr) }
+      .history dl { grid-template-columns:1fr; gap:0 }
+      .history dt:not(:first-child) { margin-top:8px }
       .notice { grid-template-columns:1fr; gap:8px }
       .files { grid-template-columns:1fr; gap:20px }
       .book { display:none }
@@ -75,6 +87,7 @@
       <section>
         <h2>配布Kit</h2>
         <p>本書の手順を自分の環境で試すためのセットです。サンプル原稿、補助ツール、チェックリスト、電子手順書を収録しています。</p>
+        <div class="meta">v1.1.1 · ZIP · 7.26 MiB</div>
         <a class="download" href="./distribution_kit.zip" download>
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
           配布Kitをダウンロード
@@ -84,6 +97,7 @@
       <section>
         <h2>実例集</h2>
         <p>原稿の管理から組版、印刷所への入稿、増刷に備えたデータの保管まで、全25章に沿って実際の作業例を確認できます。</p>
+        <div class="meta">全25章 · ZIP · 13.15 MiB</div>
         <a class="download" href="./example.zip" download>
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
           実例集をダウンロード
@@ -91,21 +105,50 @@
         <code>example.zip</code>
       </section>
     </div>
+    <section class="templates" id="templates" aria-labelledby="templates-title">
+      <div>
+        <h2 id="templates-title">InDesignテンプレート</h2>
+        <p>組版を始める前に、配布Kitとは別にテンプレートをダウンロードしてください。ZIPを展開し、使うテンプレートを配布Kitの <bdi>indesign/templates</bdi> フォルダーに入れます。</p>
+        <p>サークル「青洋書房」の伊川清三氏の許諾を得て、March Rabbit’s が本書向けに改変・配布しています。</p>
+      </div>
+      <div>
+        <div class="meta">v1.1.1 · ZIP · 26点（.indt）</div>
+        <a href="https://marchrabbits.com/NovelWorkflow/templates_1_1_1.zip">テンプレートをダウンロード<br>（外部サイト）<span aria-hidden="true">↗</span></a>
+        <code>templates_1_1_1.zip</code>
+      </div>
+    </section>
     <aside>
       <strong>ダウンロードしたら</strong>
-      <p>ZIPファイルを展開し、各フォルダーの README.md を開いてください。実例集では、第13～15章の自動組版の手順をひとつにまとめています。</p>
+      <p>配布Kitと実例集のZIPを展開し、それぞれの README.md を開いてください。実例集では、第13～15章の自動組版の手順をひとつにまとめています。</p>
     </aside>
     <section class="notice" id="errata" aria-labelledby="errata-title">
       <h2 id="errata-title">正誤表</h2>
       <p>現在、正誤表は発行されていません</p>
     </section>
     <section class="notice" id="history" aria-labelledby="history-title">
-      <h2 id="history-title">改版履歴</h2>
+      <h2 id="history-title">書籍の改版履歴</h2>
       <ul class="history">
         <!-- 新しい版・刷の記録は先頭に追加 -->
         <li>
           <time datetime="2026-12-31">2026年12月31日</time>
           <span>初版第1刷</span>
+        </li>
+      </ul>
+    </section>
+    <section class="notice" id="updates" aria-labelledby="updates-title">
+      <h2 id="updates-title">配布データの更新履歴</h2>
+      <ul class="history">
+        <!-- 更新時は日付・対象・変更内容を先頭に追加し、ダウンロード欄も更新する。 -->
+        <li>
+          <strong>初回配布（初版第1刷対応）</strong>
+          <dl>
+            <dt>配布Kit</dt>
+            <dd>v1.1.1（ManuscriptMD Builder 1.4.8、SubmissionPDFCreator 0.1.9 を収録）</dd>
+            <dt>実例集</dt>
+            <dd>第1～25章の実例と目次を収録</dd>
+            <dt>テンプレート</dt>
+            <dd>v1.1.1（InDesign用テンプレート26点）</dd>
+          </dl>
         </li>
       </ul>
     </section>
